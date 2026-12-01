@@ -1,0 +1,9 @@
+target/
+out/
+.DS_Store
+*.class
+*.log
+.env
+.env.*
+mongodb.properties
+.vscode/

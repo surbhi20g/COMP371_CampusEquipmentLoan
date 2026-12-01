@@ -1,0 +1,67 @@
+
+@startuml
+title Campus Equipment Loan System - Architecture
+top to bottom direction
+skinparam componentStyle rectangle
+
+package "Application Entry" {
+  [Main]
+}
+
+package "Presentation Layer" {
+  [ConsoleMenu]
+}
+
+package "Application Layer" {
+  [LoanService]
+}
+
+package "Domain Layer" {
+  [Equipment, Student, Loan]
+  [EquipmentCategory, LoanStatus]
+}
+
+package "Design Pattern Interfaces" {
+  interface "EquipmentRepository" as ER
+  interface "LoanRepository" as LR
+  interface "LoanDurationPolicy" as LP
+  interface "LoanListener" as LL
+}
+
+package "Persistence Layer" {
+  [MongoEquipmentRepository] as MER
+  [MongoLoanRepository] as MLR
+}
+
+package "Strategy Implementations" {
+  [LaptopDurationPolicy] as LAP
+  [ShortTermDurationPolicy] as STP
+}
+
+database "MongoDB" as DB
+
+[Main] --> [ConsoleMenu]
+[Main] --> [LoanService]
+[Main] ..> MER
+[Main] ..> MLR
+[Main] ..> LAP
+[Main] ..> STP
+
+[ConsoleMenu] --> [LoanService]
+[LoanService] --> [Equipment, Student, Loan]
+[LoanService] --> [EquipmentCategory, LoanStatus]
+
+[LoanService] --> ER
+[LoanService] --> LR
+[LoanService] --> LP
+[LoanService] --> LL
+
+MER ..|> ER
+MLR ..|> LR
+LAP ..|> LP
+STP ..|> LP
+
+MER --> DB
+MLR --> DB
+
+@enduml

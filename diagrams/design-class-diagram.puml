@@ -1,0 +1,138 @@
+
+@startuml
+title Campus Equipment Loan System - Design Class Diagram
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "domain" {
+    enum EquipmentCategory {
+        LAPTOP
+        CAMERA
+        PROJECTOR
+    }
+
+    enum LoanStatus {
+        PENDING
+        APPROVED
+        REJECTED
+        CHECKED_OUT
+        RETURNED
+    }
+
+    class Student <<record>> {
+        +studentId: String
+    }
+
+    class Equipment <<record>> {
+        +equipmentId: String
+        +name: String
+        +category: EquipmentCategory
+    }
+
+    class Loan <<record>> {
+        +loanId: String
+        +studentId: String
+        +equipmentId: String
+        +requestedDays: int
+        +status: LoanStatus
+        +requestedAt: Instant
+        +checkoutAt: Instant
+        +dueAt: Instant
+        +returnedAt: Instant
+        +request(): Loan
+        +approve(): Loan
+        +reject(): Loan
+        +checkOut(): Loan
+        +returnEquipment(): Loan
+    }
+}
+
+package "repository" {
+    interface EquipmentRepository {
+        +save(equipment): void
+        +findById(id): Optional
+        +findAll(): List
+    }
+
+    interface LoanRepository {
+        +save(loan): void
+        +findById(id): Optional
+        +findAll(): List
+        +findByEquipmentId(id): List
+    }
+
+    class MongoEquipmentRepository
+    class MongoLoanRepository
+    class RepositoryException
+}
+
+package "policy" {
+    interface LoanDurationPolicy {
+        +validate(days): void
+    }
+
+    class LaptopDurationPolicy
+    class ShortTermDurationPolicy
+}
+
+package "event" {
+    interface LoanListener {
+        +loanUpdated(loan): void
+    }
+}
+
+package "service" {
+    class LoanService {
+        -equipmentRepository: EquipmentRepository
+        -loanRepository: LoanRepository
+        -policies: Map
+        -clock: Clock
+        -listeners: List
+        +registerEquipment(): void
+        +equipmentList(): List
+        +loanList(): List
+        +requestLoan(): Loan
+        +approveLoan(): Loan
+        +rejectLoan(): Loan
+        +checkOutLoan(): Loan
+        +returnLoan(): Loan
+        +addListener(): void
+    }
+}
+
+package "ui" {
+    class ConsoleMenu {
+        -scanner: Scanner
+        -service: LoanService
+        +run(): void
+    }
+}
+
+class Main {
+    +main(args): void
+}
+
+MongoEquipmentRepository ..|> EquipmentRepository
+MongoLoanRepository ..|> LoanRepository
+
+LaptopDurationPolicy ..|> LoanDurationPolicy
+ShortTermDurationPolicy ..|> LoanDurationPolicy
+
+LoanService --> EquipmentRepository
+LoanService --> LoanRepository
+LoanService --> LoanDurationPolicy
+LoanService --> LoanListener
+
+ConsoleMenu --> LoanService
+Main ..> ConsoleMenu
+Main ..> LoanService
+Main ..> MongoEquipmentRepository
+Main ..> MongoLoanRepository
+
+Loan --> LoanStatus
+Equipment --> EquipmentCategory
+Loan ..> Student : validates ID
+Loan --> Equipment : equipmentId
+
+@enduml

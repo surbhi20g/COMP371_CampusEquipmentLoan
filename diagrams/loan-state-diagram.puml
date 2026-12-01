@@ -1,0 +1,32 @@
+
+@startuml
+title Campus Equipment Loan System - Loan State Diagram
+
+[*] --> PENDING : Request created
+
+PENDING --> APPROVED : Approve [equipment available]
+PENDING --> REJECTED : Reject request
+
+APPROVED --> CHECKED_OUT : Check out / record due date
+
+CHECKED_OUT --> RETURNED : Return / record return time
+
+REJECTED --> [*]
+RETURNED --> [*]
+
+note right of PENDING
+  Student and equipment must be valid.
+  Requested duration must satisfy
+  the category's lending policy.
+end note
+
+note right of APPROVED
+  Equipment cannot have another
+  approved or checked-out loan.
+end note
+
+note right of CHECKED_OUT
+  Only approved loans can be issued.
+end note
+
+@enduml

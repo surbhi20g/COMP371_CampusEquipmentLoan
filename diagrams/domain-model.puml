@@ -1,0 +1,36 @@
+@startuml
+title Campus Equipment Loan Management System - Domain Model
+
+class Student {
+  studentId
+}
+
+class Equipment {
+  equipmentId
+  name
+  category
+}
+
+class Loan {
+  loanId
+  requestedDays
+  status
+  requestedAt
+  checkoutAt
+  dueAt
+  returnedAt
+}
+
+Student "1" -- "0..*" Loan : requests
+Equipment "1" -- "0..*" Loan : associated with
+
+note right of Loan
+  Loan statuses:
+  PENDING
+  APPROVED
+  REJECTED
+  CHECKED_OUT
+  RETURNED
+end note
+
+@enduml

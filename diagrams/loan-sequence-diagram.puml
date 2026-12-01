@@ -1,0 +1,48 @@
+
+@startuml
+title UC-01 - Request Equipment Loan
+autonumber
+
+actor Student
+participant ConsoleMenu
+participant LoanService
+participant EquipmentRepository
+participant LoanDurationPolicy
+participant Loan
+participant LoanRepository
+participant LoanListener
+
+Student -> ConsoleMenu : Enter student ID, equipment ID, days
+ConsoleMenu -> LoanService : requestLoan(studentId, equipmentId, days)
+activate LoanService
+
+LoanService -> LoanService : Validate student ID
+LoanService -> EquipmentRepository : findById(equipmentId)
+EquipmentRepository --> LoanService : Optional Equipment
+
+alt Equipment not found
+    LoanService --> ConsoleMenu : Error
+else Equipment found
+    LoanService -> LoanDurationPolicy : validate(days)
+
+    alt Invalid duration
+        LoanDurationPolicy --> LoanService : Validation error
+        LoanService --> ConsoleMenu : Error
+    else Valid duration
+        LoanDurationPolicy --> LoanService : Valid
+        LoanService -> Loan : request(studentId, equipmentId, days, now)
+        Loan --> LoanService : PENDING loan
+        LoanService -> LoanRepository : save(loan)
+        LoanRepository --> LoanService : Saved
+
+        loop Each registered listener
+            LoanService -> LoanListener : loanUpdated(loan)
+        end
+
+        LoanService --> ConsoleMenu : Saved loan
+        ConsoleMenu --> Student : Loan ID and PENDING status
+    end
+end
+
+deactivate LoanService
+@enduml
