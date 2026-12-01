@@ -165,7 +165,7 @@ Editable PlantUML diagrams are located in diagrams/.
 
 ## 14. Git Repository
 
-TODO: Add actual Git repository URL before submission.
+TODO: https://github.com/surbhi20g/COMP371_CampusEquipmentLoan.git
 
 ## 15. Technical Demonstration
 
