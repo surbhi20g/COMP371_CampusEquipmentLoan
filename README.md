@@ -169,14 +169,14 @@ https://github.com/surbhi20g/COMP371_CampusEquipmentLoan.git
 
 ## 15. Technical Demonstration
 
-TODO: Add accessible demonstration video URL before submission.
+https://youtu.be/X5srUY6jksY
 
-The demonstration covers application features, MongoDB persistence, automated tests, architecture, patterns, and traceability.
+The demonstration covers application features, MongoDB persistence, automated tests, architecture, patterns and traceability.
 
 ## 16. Scope Limitations
 
 The application is a classroom demonstration.
 
-It does not implement authentication, payment processing, late fines, or role-based access control.
+It does not implement authentication, payment processing, late fines or role-based access control.
 
 Student and staff operations are simulated through the console menu.
