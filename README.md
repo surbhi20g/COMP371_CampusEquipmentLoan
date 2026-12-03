@@ -7,7 +7,7 @@ Individual Course Project – Fall 2026
 
 A Java console application for managing university equipment loans.
 
-The system allows students to request laptops, cameras, and projectors. Campus staff can approve or reject requests, check out equipment, and record returns.
+The system allows students to request laptops, cameras and projectors. Campus staff can approve or reject requests, check out equipment, and record returns.
 
 ## 2. Features
 
